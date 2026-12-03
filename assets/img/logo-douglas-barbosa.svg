@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" width="88" height="88" role="img" aria-labelledby="logoTitle">
+  <title id="logoTitle">Monograma DB - Douglas Barbosa Advocacia</title>
+  <rect x="4" y="4" width="80" height="80" rx="14" fill="#0F1E36" stroke="#B4925A" stroke-width="3" />
+  <rect x="11" y="11" width="66" height="66" rx="9" fill="none" stroke="#B4925A" stroke-opacity="0.35" stroke-width="1" />
+  <text x="44" y="54" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="33" font-weight="700" fill="#B4925A" letter-spacing="1">DB</text>
+</svg>
