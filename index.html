@@ -76,7 +76,7 @@
     </div>
   </header>
 
-  <main id="conteudo-principal">
+  <main id="conteudo-principal" tabindex="-1">
     <!-- Hero -->
     <section class="hero">
       <div class="container hero-grid">
@@ -282,11 +282,11 @@
 
         <div class="faq-list">
           <div class="faq-item">
-            <button class="faq-question" type="button" aria-expanded="false">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-resposta-1">
               O escritório atende apenas empresas ou também pessoas físicas?
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
-            <div class="faq-answer" hidden>
+            <div class="faq-answer" id="faq-resposta-1" hidden>
               <p>
                 Atendemos ambos os perfis. Além da atuação empresarial, societária e tributária, prestamos assessoria para pessoas físicas em planejamento sucessório, constituição de holdings familiares, inventários, contratos e demandas cíveis.
               </p>
@@ -294,11 +294,11 @@
           </div>
 
           <div class="faq-item">
-            <button class="faq-question" type="button" aria-expanded="false">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-resposta-2">
               Como funciona o atendimento online para clientes fora de Brasília?
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
-            <div class="faq-answer" hidden>
+            <div class="faq-answer" id="faq-resposta-2" hidden>
               <p>
                 Realizamos reuniões por videoconferência, análise digital de documentos e assinatura eletrônica de contratos e procurações, com atuação regular no Distrito Federal, Goiás e em processos eletrônicos em todo o território nacional.
               </p>
@@ -306,11 +306,11 @@
           </div>
 
           <div class="faq-item">
-            <button class="faq-question" type="button" aria-expanded="false">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-resposta-3">
               O que é prescrição intercorrente na área tributária?
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
-            <div class="faq-answer" hidden>
+            <div class="faq-answer" id="faq-resposta-3" hidden>
               <p>
                 É a perda do direito de cobrança judicial quando uma execução fiscal permanece paralisada por tempo superior ao previsto em lei sem localização do devedor ou de bens penhoráveis. A análise técnica do processo permite identificar se o crédito já está extinto.
               </p>
@@ -318,11 +318,11 @@
           </div>
 
           <div class="faq-item">
-            <button class="faq-question" type="button" aria-expanded="false">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-resposta-4">
               Quando vale a pena estruturar uma holding familiar?
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
-            <div class="faq-answer" hidden>
+            <div class="faq-answer" id="faq-resposta-4" hidden>
               <p>
                 A holding é indicada para famílias e empresários que possuem imóveis ou participações societárias e desejam organizar a sucessão em vida, estabelecer regras claras de governança e evitar conflitos futuros em inventários.
               </p>
@@ -437,6 +437,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=2" defer></script>
+  <script src="assets/js/main.js?v=3" defer></script>
 </body>
 </html>

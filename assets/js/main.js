@@ -43,16 +43,50 @@
   const primaryNav = document.getElementById("primaryNav");
 
   if (navToggle && primaryNav) {
-    navToggle.addEventListener("click", function () {
-      const isOpen = primaryNav.classList.toggle("open");
-      navToggle.setAttribute("aria-expanded", String(isOpen));
+    function setMenu(open) {
+      primaryNav.classList.toggle("open", open);
+      navToggle.setAttribute("aria-expanded", String(open));
+      navToggle.setAttribute(
+        "aria-label",
+        open ? "Fechar menu de navegação" : "Abrir menu de navegação"
+      );
+    }
+
+    navToggle.addEventListener("click", function (event) {
+      event.stopPropagation();
+      setMenu(!primaryNav.classList.contains("open"));
     });
 
     primaryNav.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () {
-        primaryNav.classList.remove("open");
-        navToggle.setAttribute("aria-expanded", "false");
+        setMenu(false);
       });
+    });
+
+    // Fecha com Escape e devolve o foco ao botão
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && primaryNav.classList.contains("open")) {
+        setMenu(false);
+        navToggle.focus();
+      }
+    });
+
+    // Fecha ao clicar fora do menu
+    document.addEventListener("click", function (event) {
+      if (!primaryNav.classList.contains("open")) return;
+      if (primaryNav.contains(event.target) || navToggle.contains(event.target)) return;
+      setMenu(false);
+    });
+  }
+
+  // Logo volta ao topo (o alvo #topo é o cabeçalho fixo e não rola por âncora)
+  const brandLink = document.querySelector("a.brand");
+  if (brandLink) {
+    brandLink.addEventListener("click", function (event) {
+      event.preventDefault();
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      if (history.replaceState) history.replaceState(null, "", "#topo");
     });
   }
 
@@ -88,6 +122,7 @@
   // Formulário de pré-triagem segura -> WhatsApp
   const triageForm = document.getElementById("triageForm");
   const formFeedback = document.getElementById("formFeedback");
+  const submitBtn = triageForm ? triageForm.querySelector('button[type="submit"]') : null;
 
   if (triageForm) {
     triageForm.addEventListener("submit", function (event) {
@@ -149,6 +184,14 @@
         encodeURIComponent(message);
 
       window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
+      // Evita abertura duplicada por duplo clique
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        window.setTimeout(function () {
+          submitBtn.disabled = false;
+        }, 1200);
+      }
     });
   }
 })();
