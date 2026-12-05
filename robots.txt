@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 # Site institucional de página única. Nenhuma área privada é publicada.
+Sitemap: https://douglas-barbosa-advocacia.vercel.app/sitemap.xml

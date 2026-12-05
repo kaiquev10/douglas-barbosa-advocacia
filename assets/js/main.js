@@ -115,7 +115,7 @@
   if (resumoInput && charCounter) {
     resumoInput.addEventListener("input", function () {
       const len = resumoInput.value.length;
-      charCounter.textContent = len + " / 400 caracteres";
+      charCounter.textContent = Math.min(len, 400) + " / 400 caracteres";
     });
   }
 
