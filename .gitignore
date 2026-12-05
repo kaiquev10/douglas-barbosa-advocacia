@@ -16,3 +16,6 @@ desktop.ini
 
 # Vercel local
 .vercel/
+
+# Arquivos temporários / capturas de terminal
+/exit
