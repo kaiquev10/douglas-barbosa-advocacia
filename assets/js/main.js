@@ -128,8 +128,13 @@
   const submitBtn = triageForm ? triageForm.querySelector('button[type="submit"]') : null;
 
   if (triageForm) {
+    let sendLocked = false;
+
     triageForm.addEventListener("submit", function (event) {
       event.preventDefault();
+      if (sendLocked) {
+        return;
+      }
       if (formFeedback) {
         formFeedback.textContent = "";
       }
@@ -188,13 +193,17 @@
 
       window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 
-      // Evita abertura duplicada por duplo clique
+      // Evita abertura duplicada por duplo clique ou Enter repetido
+      sendLocked = true;
       if (submitBtn) {
         submitBtn.disabled = true;
-        window.setTimeout(function () {
-          submitBtn.disabled = false;
-        }, 1200);
       }
+      window.setTimeout(function () {
+        sendLocked = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+        }
+      }, 1200);
     });
   }
 })();
