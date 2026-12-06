@@ -27,6 +27,9 @@
     if (typeof value !== "string") return "";
     return value
       .replace(/[\x00-\x1f\x7f]/g, " ")
+      // Remove controles bidirecionais/zero-width que poderiam falsificar a
+      // ordem visual da mensagem enviada ao WhatsApp.
+      .replace(/[\u061c\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, "")
       .replace(/\s+/g, " ")
       .trim()
       .slice(0, maxLength);

@@ -1,3 +1,5 @@
 Contact: mailto:douglas.barbosa@advdf.com.br
-Preferred-Languages: pt-BR, en
 Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: pt-BR, en
+Canonical: https://douglas-barbosa-advocacia.vercel.app/.well-known/security.txt
+Policy: https://douglas-barbosa-advocacia.vercel.app/SECURITY.md
